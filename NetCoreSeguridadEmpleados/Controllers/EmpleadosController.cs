@@ -1,0 +1,44 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using NetCoreSeguridadEmpleados.Filters;
+using NetCoreSeguridadEmpleados.Models;
+using NetCoreSeguridadEmpleados.Repository;
+using System.Security.Claims;
+
+namespace NetCoreSeguridadEmpleados.Controllers
+{
+    public class EmpleadosController : Controller
+    {
+        private RepositoryHospital repo;
+
+        public EmpleadosController(RepositoryHospital repo)
+        {
+            this.repo = repo;
+        }
+        public async Task<IActionResult> Index()
+        {
+            List<Empleado> empleados = await this.repo.GetEmpleadosAsync();
+            return View(empleados);
+        }
+        public async Task<IActionResult> Details(int idEmpleado)
+        {
+            Empleado empleado = await this.repo.FindEmpleadoAsync(idEmpleado);
+            return View(empleado);
+        }
+
+        [AuthorizeEmpleados]
+        public IActionResult PerfilEmpleado()
+        {
+            return View();
+        }
+
+        [AuthorizeEmpleados]
+        public async Task<IActionResult> Compis()
+        {
+            //Recuperamos el claim del usuario validado.
+            string dato = HttpContext.User.FindFirstValue("Departamento");
+            int idDepart = int.Parse(dato);
+            List<Empleado> empleados = await this.repo.GetEmpleadosDepartamentoAsync(idDepart);
+            return View(empleados);
+        }
+    }
+}

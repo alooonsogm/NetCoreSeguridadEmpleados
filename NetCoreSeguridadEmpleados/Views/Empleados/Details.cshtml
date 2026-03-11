@@ -1,0 +1,26 @@
+﻿@model Empleado
+
+<h1 style="color:red">
+    Details Empleado
+</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id Empleado</th>
+            <th>Apellido</th>
+            <th>Oficio</th>
+            <th>Salario</th>
+            <th>Id Depratamento</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.IdEmpleado</td>
+            <td>@Model.Apellido</td>
+            <td>@Model.Oficio</td>
+            <td>@Model.Salario</td>
+            <td>@Model.IdDEpartamento</td>
+        </tr>
+    </tbody>
+</table>
