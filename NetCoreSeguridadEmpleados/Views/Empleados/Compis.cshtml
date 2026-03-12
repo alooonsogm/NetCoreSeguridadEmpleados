@@ -2,6 +2,15 @@
 
 <h1>Compis Del Usuario</h1>
 
+@if (Context.User.IsInRole("PRESIDENTE") || Context.User.IsInRole("DIRECTOR"))
+{
+    <form method="post">
+        <label>Incremento Salarial:</label>
+        <input type="number" name="incremento" class="form-control" />
+        <button class="btn btn-info">A subir salarios!!</button>
+    </form>
+}
+
 <table class="table table-bordered">
     <thead>
         <tr>

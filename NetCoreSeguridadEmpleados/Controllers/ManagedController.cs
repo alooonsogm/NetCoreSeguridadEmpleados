@@ -31,6 +31,13 @@ namespace NetCoreSeguridadEmpleados.Controllers
                 ClaimsIdentity identity = new ClaimsIdentity(
                     CookieAuthenticationDefaults.AuthenticationScheme,
                     ClaimTypes.Name, ClaimTypes.Role);
+
+                if(empleado.IdEmpleado == 7499)
+                {
+                    Claim claimAdmin = new Claim("Admin", "Soy el amo de la empresa");
+                    identity.AddClaim(claimAdmin);
+                }
+
                 Claim claimName = new Claim(ClaimTypes.Name, username);
                 identity.AddClaim(claimName);
                 Claim claimIdEmpleado = new Claim(ClaimTypes.NameIdentifier, empleado.IdEmpleado.ToString());
@@ -43,7 +50,17 @@ namespace NetCoreSeguridadEmpleados.Controllers
                 identity.AddClaim(claimDepartamento);
                 ClaimsPrincipal userPrincipal = new ClaimsPrincipal(identity);
                 await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, userPrincipal);
-                return RedirectToAction("PerfilEmpleado", "Empleados");
+                string controller = TempData["controller"].ToString();
+                string action = TempData["action"].ToString();
+                if (TempData["id"] != null)
+                {
+                    string id = TempData["id"].ToString();
+                    return RedirectToAction(action, controller, new { id = id });
+                }
+                else
+                {
+                    return RedirectToAction(action, controller);
+                }
             }
             else
             {

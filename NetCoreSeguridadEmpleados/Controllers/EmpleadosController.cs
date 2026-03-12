@@ -19,9 +19,11 @@ namespace NetCoreSeguridadEmpleados.Controllers
             List<Empleado> empleados = await this.repo.GetEmpleadosAsync();
             return View(empleados);
         }
-        public async Task<IActionResult> Details(int idEmpleado)
+
+        [AuthorizeEmpleados]
+        public async Task<IActionResult> Details(int id)
         {
-            Empleado empleado = await this.repo.FindEmpleadoAsync(idEmpleado);
+            Empleado empleado = await this.repo.FindEmpleadoAsync(id);
             return View(empleado);
         }
 
@@ -31,7 +33,7 @@ namespace NetCoreSeguridadEmpleados.Controllers
             return View();
         }
 
-        [AuthorizeEmpleados]
+        [AuthorizeEmpleados(Policy = "SOLOJEFES")]
         public async Task<IActionResult> Compis()
         {
             //Recuperamos el claim del usuario validado.
@@ -39,6 +41,29 @@ namespace NetCoreSeguridadEmpleados.Controllers
             int idDepart = int.Parse(dato);
             List<Empleado> empleados = await this.repo.GetEmpleadosDepartamentoAsync(idDepart);
             return View(empleados);
+        }
+
+        [AuthorizeEmpleados]
+        [HttpPost]
+        public async Task<IActionResult> Compis(int incremento)
+        {
+            string dato = HttpContext.User.FindFirstValue("Departamento");
+            int idDepart = int.Parse(dato);
+            await this.repo.UpdateSalarioDepartamento(idDepart, incremento);
+            List<Empleado> empleados = await this.repo.GetEmpleadosDepartamentoAsync(idDepart);
+            return View(empleados);
+        }
+
+        [AuthorizeEmpleados(Policy = "AdminOnly")]
+        public IActionResult AdminEmpleados()
+        {
+            return View();
+        }
+
+        [AuthorizeEmpleados(Policy = "SoloRicos")]
+        public IActionResult ZonaNoble()
+        {
+            return View();
         }
     }
 }
