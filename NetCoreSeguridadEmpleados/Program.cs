@@ -28,6 +28,7 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("SOLOJEFES", policy => policy.RequireRole("PRESIDENTE", "DIRECTOR", "ANALISTA"));
     options.AddPolicy("AdminOnly", policy => policy.RequireClaim("Admin"));
     options.AddPolicy("SoloRicos", policy => policy.Requirements.Add(new OverSalarioRequirement()));
+    options.AddPolicy("SoloSubor", policy => policy.Requirements.Add(new SinSubordinadosRequirement()));
 });
 
 string connectionString = builder.Configuration.GetConnectionString("SqlServerHospital");

@@ -22,7 +22,10 @@
                 <td>@emp.Oficio</td>
                 <td>@emp.Salario</td>
                 <td>@emp.IdDEpartamento</td>
-                <td><a class="btn btn-info" asp-controller="Empleados" asp-action="Details" asp-route-id="@emp.IdEmpleado" aps>Details</a></td>
+                <td>
+                    <a class="btn btn-info" asp-controller="Empleados" asp-action="Details" asp-route-id="@emp.IdEmpleado" aps>Details</a>
+                    <a class="btn btn-danger" asp-controller="Empleados" asp-action="Delete" asp-route-id="@emp.IdEmpleado" aps>Delete</a>
+                </td>
             </tr>
         }
     </tbody>

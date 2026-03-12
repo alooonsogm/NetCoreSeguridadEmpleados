@@ -65,5 +65,12 @@ namespace NetCoreSeguridadEmpleados.Controllers
         {
             return View();
         }
+
+        [AuthorizeEmpleados(Policy = "SoloSubor")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            await this.repo.DeleteEmpleadoAsync(id);
+            return RedirectToAction("Index", "Empleados");
+        }
     }
 }
